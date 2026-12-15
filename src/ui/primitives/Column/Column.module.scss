@@ -1,0 +1,11 @@
+@layer primitives {
+  .column {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+  }
+
+  .full {
+    width: 100%;
+  }
+}

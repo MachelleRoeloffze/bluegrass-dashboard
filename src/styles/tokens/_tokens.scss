@@ -1,0 +1,44 @@
+@use "../utils/unit-conversion" as uc;
+
+:root {
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-neutral-50: #fafafa;
+  --color-neutral-100: #f3f4f6;
+  --color-neutral-300: #d1d5db;
+  --color-neutral-500: #414141;
+  --color-primary-blue-500: #1f5eff;
+  --color-primary-blue-600: #1749c7;
+  --color-danger-500: #dc2626;
+
+  --spacing-0: 0;
+  --spacing-1: #{uc.px-to-rem(4px)};
+  --spacing-2: #{uc.px-to-rem(8px)};
+  --spacing-3: #{uc.px-to-rem(12px)};
+  --spacing-4: #{uc.px-to-rem(16px)};
+  --spacing-5: #{uc.px-to-rem(20px)};
+  --spacing-6: #{uc.px-to-rem(24px)};
+  --spacing-8: #{uc.px-to-rem(32px)};
+  --spacing-10: #{uc.px-to-rem(40px)};
+  --spacing-12: #{uc.px-to-rem(48px)};
+  --spacing-16: #{uc.px-to-rem(64px)};
+
+  --border-radius-sm: #{uc.px-to-rem(4px)};
+  --border-radius-md: #{uc.px-to-rem(8px)};
+  --border-radius-lg: #{uc.px-to-rem(16px)};
+  --border-radius-full: 9999px;
+
+  --shadow-card: 0 0 #{uc.px-to-rem(2px)} rgb(145 158 171 / 20%);
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --content-max-width: #{uc.px-to-rem(1440px)};
+  --page-gutter: var(--spacing-6);
+}
+
+@media (max-width: 767px) {
+  :root {
+    --page-gutter: var(--spacing-4);
+  }
+}

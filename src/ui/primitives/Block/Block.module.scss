@@ -1,0 +1,20 @@
+@layer primitives {
+  .block {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .contained {
+    background: var(--color-neutral-50);
+  }
+
+  .white {
+    background: var(--color-white);
+  }
+
+  .primary {
+    background: var(--color-primary-blue-500);
+    color: var(--color-white);
+  }
+}

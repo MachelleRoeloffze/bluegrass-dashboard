@@ -1,0 +1,16 @@
+@use "../../../styles/utils/unit-conversion" as uc;
+
+@layer primitives {
+  .text {
+    margin: 0;
+    color: inherit;
+    font-family: var(--font-montserrat), sans-serif;
+  }
+
+  .h1 { font-size: uc.px-to-rem(32px); line-height: uc.px-to-rem(48px); font-weight: var(--font-weight-bold); }
+  .h2 { font-size: uc.px-to-rem(24px); line-height: uc.px-to-rem(36px); font-weight: var(--font-weight-bold); }
+  .h3 { font-size: uc.px-to-rem(18px); line-height: uc.px-to-rem(28px); font-weight: var(--font-weight-bold); }
+  .h4 { font-size: uc.px-to-rem(16px); line-height: uc.px-to-rem(24px); font-weight: var(--font-weight-semibold); }
+  .body { font-size: uc.px-to-rem(16px); line-height: uc.px-to-rem(24px); font-weight: var(--font-weight-regular); }
+  .body-small { font-size: uc.px-to-rem(14px); line-height: uc.px-to-rem(22px); font-weight: var(--font-weight-regular); }
+}

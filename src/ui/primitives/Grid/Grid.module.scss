@@ -1,0 +1,17 @@
+@layer primitives {
+  .grid {
+    display: grid;
+    min-width: 0;
+    grid-template-columns: repeat(var(--grid-columns, 1), minmax(0, 1fr));
+    gap: var(--grid-gap, 0);
+  }
+
+  @each $breakpoint, $value in (xs: 432px, xm: 576px, md: 768px, tablet: 834px, desktop: 1024px, xl: 1200px) {
+    @media (min-width: $value) {
+      .grid {
+        grid-template-columns: repeat(var(--grid-columns-#{$breakpoint}, var(--grid-columns, 1)), minmax(0, 1fr));
+        gap: var(--grid-gap-#{$breakpoint}, var(--grid-gap, 0));
+      }
+    }
+  }
+}

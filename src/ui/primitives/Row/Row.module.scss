@@ -1,0 +1,23 @@
+@layer primitives {
+  .row {
+    display: flex;
+    min-width: 0;
+    flex-direction: var(--row-direction, row);
+    align-items: var(--row-align, stretch);
+    justify-content: var(--row-justify, start);
+    flex-wrap: var(--row-wrap, nowrap);
+    gap: var(--row-gap, 0);
+  }
+
+  @each $breakpoint in (xs, xm, md, tablet, desktop, xl) {
+    @media (min-width: if($breakpoint == xs, 432px, if($breakpoint == xm, 576px, if($breakpoint == md, 768px, if($breakpoint == tablet, 834px, if($breakpoint == desktop, 1024px, 1200px)))))) {
+      .row {
+        flex-direction: var(--row-direction-#{$breakpoint}, var(--row-direction, row));
+        align-items: var(--row-align-#{$breakpoint}, var(--row-align, stretch));
+        justify-content: var(--row-justify-#{$breakpoint}, var(--row-justify, start));
+        flex-wrap: var(--row-wrap-#{$breakpoint}, var(--row-wrap, nowrap));
+        gap: var(--row-gap-#{$breakpoint}, var(--row-gap, 0));
+      }
+    }
+  }
+}

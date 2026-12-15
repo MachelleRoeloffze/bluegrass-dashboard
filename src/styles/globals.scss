@@ -1,3 +1,4 @@
+@use "tokens/tokens";
 @use "utils/variables" as *;
 @use "utils/mixins" as *;
 @use "utils/breakpoints" as *;
@@ -36,3 +37,30 @@
 @use "ui/button";
 @use "ui/logoLoader";
 @use "ui/pagination";
+
+@layer reset, tokens, primitives, components, utilities;
+
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-size: 100%;
+  }
+
+  body {
+    margin: 0;
+    color: var(--color-neutral-500);
+    background: var(--color-neutral-50);
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+}

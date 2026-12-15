@@ -1,0 +1,14 @@
+@use "../../../styles/utils/unit-conversion" as uc;
+
+@layer components {
+  .card {
+    min-width: 0;
+    padding: var(--card-padding, var(--spacing-6));
+    border-radius: var(--card-radius, var(--border-radius-lg));
+    background: var(--color-white);
+    box-shadow: var(--card-shadow, var(--shadow-card));
+    transition: box-shadow 0.2s ease;
+  }
+
+  .interactive:hover { box-shadow: 0 #{uc.px-to-rem(4px)} #{uc.px-to-rem(16px)} rgb(65 65 65 / 12%); }
+}

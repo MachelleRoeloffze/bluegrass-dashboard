@@ -1,0 +1,12 @@
+@use "../../../styles/utils/unit-conversion" as uc;
+
+@layer components {
+  .icon { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; border-radius: 50%; background: #e4f7f9; }
+  .icon i { font-size: #{uc.px-to-rem(20px)}; }
+  .small { width: #{uc.px-to-rem(24px)}; height: #{uc.px-to-rem(24px)}; }
+  .medium { width: #{uc.px-to-rem(40px)}; height: #{uc.px-to-rem(40px)}; }
+  .large { width: #{uc.px-to-rem(64px)}; height: #{uc.px-to-rem(64px)}; }
+  .large i { font-size: #{uc.px-to-rem(32px)}; }
+  .secondary { background: #67adb9; }
+  .tertiary { background: #e4f8dc; }
+}

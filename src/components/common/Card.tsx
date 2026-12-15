@@ -1,3 +1,1 @@
-export default function Card({ children }: { children: React.ReactNode }) {
-  return <div className="ui-card">{children}</div>;
-}
+export { Card as default } from "@/ui/components/Card/Card";

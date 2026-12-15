@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 
 const links = [
@@ -29,7 +30,7 @@ export default function Sidebar() {
 
       <aside className={`sidebar${isOpen ? " sidebar--open" : ""}`}>
         <div className="sidebar__logo">
-          <img src="/images/fertility-journey-logo.svg" alt="Logo" />
+          <Image src="/images/fertility-journey-logo.svg" alt="Logo" width={88} height={40} priority />
         </div>
 
         <nav className="sidebar__nav">

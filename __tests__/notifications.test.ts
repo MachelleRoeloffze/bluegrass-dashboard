@@ -38,10 +38,10 @@ describe("GET /api/notifications", () => {
   });
 
   it("returns 500 on query error", async () => {
-    (supabase.from as any).mockReturnValueOnce({
+    vi.mocked(supabase.from).mockReturnValueOnce({
       select: vi.fn().mockReturnThis(),
       eq: vi.fn().mockResolvedValueOnce({ data: null, error: { message: "Query failed" } }),
-    });
+    } as unknown as ReturnType<typeof supabase.from>);
 
     const req = makeRequest("http://localhost/api/notifications?email=test@example.com");
     const response = await NotificationsAPI.GET(req);

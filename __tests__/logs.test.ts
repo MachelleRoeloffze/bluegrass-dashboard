@@ -25,11 +25,11 @@ describe("GET /api/logs", () => {
   });
 
   it("returns 500 on error", async () => {
-    (supabase.from as any).mockReturnValueOnce({
+    vi.mocked(supabase.from).mockReturnValueOnce({
       select: vi
         .fn()
         .mockResolvedValueOnce({ data: null, error: { message: "DB error" } }),
-    });
+    } as unknown as ReturnType<typeof supabase.from>);
 
     const response = await LogsAPI.GET();
     const body = await response.json();

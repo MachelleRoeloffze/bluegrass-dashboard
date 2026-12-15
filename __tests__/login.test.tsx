@@ -16,7 +16,8 @@ vi.mock("@/utils/supabaseClient", () => ({
 }));
 
 describe("LoginPage", () => {
-  const mockPush = vi.fn();
+  const authResponse = (error: { message: string } | null) =>
+    ({ error }) as unknown as Awaited<ReturnType<typeof supabase.auth.signInWithPassword>>;
 
   beforeEach(() => {
     vi.clearAllMocks();
@@ -43,9 +44,7 @@ describe("LoginPage", () => {
   });
 
   it("logs in and redirects on success", async () => {
-    (supabase.auth.signInWithPassword as any).mockResolvedValue({
-      error: null,
-    });
+    vi.mocked(supabase.auth.signInWithPassword).mockResolvedValue(authResponse(null));
 
     render(<LoginPage />);
     fireEvent.change(screen.getByPlaceholderText("Email address*"), {
@@ -65,9 +64,7 @@ describe("LoginPage", () => {
   });
 
   it("shows an error message on login failure", async () => {
-    (supabase.auth.signInWithPassword as any).mockResolvedValue({
-      error: { message: "Invalid login credentials" },
-    });
+    vi.mocked(supabase.auth.signInWithPassword).mockResolvedValue(authResponse({ message: "Invalid login credentials" }));
 
     render(<LoginPage />);
     fireEvent.change(screen.getByPlaceholderText("Email address*"), {

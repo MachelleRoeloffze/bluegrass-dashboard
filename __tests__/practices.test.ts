@@ -25,9 +25,9 @@ describe("GET /api/practices", () => {
   });
 
   it("returns 500 on failure", async () => {
-    (supabase.from as any).mockReturnValueOnce({
+    vi.mocked(supabase.from).mockReturnValueOnce({
       select: vi.fn().mockResolvedValueOnce({ data: null, error: { message: "Failure" } }),
-    });
+    } as unknown as ReturnType<typeof supabase.from>);
 
     const response = await PracticesAPI.GET();
     const body = await response.json();

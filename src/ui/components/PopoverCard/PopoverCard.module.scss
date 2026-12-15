@@ -1,0 +1,16 @@
+@use "../../../styles/utils/unit-conversion" as uc;
+
+@layer components {
+  .popover { position: relative; display: inline-block; }
+  .trigger { position: relative; display: flex; align-items: center; cursor: pointer; }
+  .card { position: absolute; top: 100%; z-index: 1000; min-width: #{uc.px-to-rem(260px)}; margin-top: var(--spacing-3); padding: var(--spacing-4); border-radius: var(--border-radius-md); background: var(--color-white); box-shadow: 0 #{uc.px-to-rem(6px)} #{uc.px-to-rem(18px)} rgb(0 0 0 / 10%); }
+  .card::before { content: ""; position: absolute; top: #{uc.px-to-rem(-6px)}; width: #{uc.px-to-rem(12px)}; height: #{uc.px-to-rem(12px)}; background: var(--color-white); transform: rotate(45deg); box-shadow: #{uc.px-to-rem(-1px)} #{uc.px-to-rem(-1px)} #{uc.px-to-rem(3px)} rgb(0 0 0 / 5%); z-index: -1; }
+  .topLeft, .topRight { top: auto; bottom: 100%; margin-top: 0; margin-bottom: var(--spacing-3); }
+  .topLeft::before, .topRight::before { top: auto; bottom: #{uc.px-to-rem(-6px)}; }
+  .left { left: 0; }
+  .right { right: 0; }
+  .left::before { left: var(--spacing-4); }
+  .right::before { right: var(--spacing-4); }
+  .notifications { min-width: #{uc.px-to-rem(340px)}; padding: var(--spacing-6); }
+  .user { min-width: #{uc.px-to-rem(220px)}; }
+}
